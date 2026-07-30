@@ -15,8 +15,9 @@ __pycache__/
 Thumbs.db
 uploads
 
-evaluate_pdf.py
-grounding_dataset.json
-grounding_results.json
-index.html
-stability_results.json
+# Ignore only root-level files
+/evaluate_pdf.py
+/grounding_dataset.json
+/grounding_results.json
+/index.html
+/stability_results.json

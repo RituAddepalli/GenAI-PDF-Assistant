@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocMind — Agentic Document Intelligence</title>
+
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+
+<!-- ✅ External CSS -->
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>DocMind</h1>
+    <p>Agentic Document Intelligence System</p>
+    <div class="badge">LangGraph · ReAct · FAISS · RAPTOR · RoBERTa · LLaMA 3.2</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">01 — Upload Document</div>
+    <div class="upload-area" id="uploadArea">
+      <input type="file" id="pdfUpload" accept="application/pdf">
+      <div class="upload-icon">📄</div>
+      <div class="upload-text">Drop PDF here or <span>browse</span></div>
+      <div class="small-note">
+        Supports digital + scanned PDFs · Any size
+      </div>
+    </div>
+    <div class="upload-status" id="uploadStatus"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">02 — Ask Question or Request Summary</div>
+    <div class="input-row">
+      <input type="text" class="question-input" id="questionInput"
+        placeholder="e.g. 'give summary' or 'list all ethical theories' or 'why is AI dangerous?'">
+      <button class="submit-btn" id="submitBtn">
+        Run Agent →
+      </button>
+    </div>
+  </div>
+
+  <div class="card" id="agentPanel">
+    <div class="agent-header">
+      <div class="agent-spinner" id="agentSpinner"></div>
+      <div class="agent-title">AGENT REASONING TRACE</div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+  </div>
+
+  <div class="card" id="answerPanel">
+    <div class="card-title">Answer</div>
+    <div class="answer-box" id="answerBox"></div>
+  </div>
+
+  <div class="card" id="metricsPanel">
+    <div class="card-title">Benchmark Metrics</div>
+    <div class="metrics-grid" id="metricsGrid"></div>
+  </div>
+
+</div>
+
+<!-- ✅ External JS -->
+<script src="js/app.js"></script>
+
+</body>
+</html>

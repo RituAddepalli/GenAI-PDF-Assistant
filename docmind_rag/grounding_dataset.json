@@ -1,0 +1,151 @@
+
+{
+  "dataset_version": "1.0",
+  "pdf": "Crop_Disease_Detection_Report.pdf",
+  "created": "2026-03-24",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the name of the report?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "crop disease detection",
+        "machine learning"
+      ],
+      "pass_threshold": 1,
+      "max_score": 2,
+      "tests": "title extraction — short span"
+    },
+{
+  "id": 2,
+  "question": "What techniques are used in the proposed crop disease detection system?",
+  "query_type": "MULTIPART_QA",
+  "expected_keywords": [
+    "grad cam",
+    "lime",
+    "vgg16",
+    "resnet50",
+    "cnn",
+    "deep learning",
+    "xai"
+  ],
+  "pass_threshold": 3,
+  "max_score": 7,
+  "tests": "multi-keyword extraction — techniques list"
+},
+    {
+      "id": 3,
+      "question": "What did Aria Dolatabadian et al propose?",
+      "query_type": "MULTIPART_QA",
+
+  "expected_keywords": [
+    "image based crop disease",
+    "machine learning",
+    "deep learning",
+    "imaging",
+    "vision transformers",
+    "multimodal"
+  ],
+
+      "pass_threshold": 3,
+      "max_score": 6,
+      "tests": "long descriptive answer — summarization + coverage"
+    },
+  {
+    "id": 4,
+    "question": "How was the system implemented?",
+    "query_type": "MULTIPART_QA",
+    "expected_keywords": [
+      "dataset",
+      "training",
+      "deep learning",
+      "deployment",
+      "evaluation",
+      "xai",
+      "modules"
+    ],
+    "pass_threshold": 3,
+    "max_score": 7,
+    "tests": "pipeline explanation — multi-module extraction"
+  },
+    {
+      "id": 5,
+      "question": "What did Chingming propose?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "not present",
+        "not mentioned",
+        "not in the document",
+        "no information"
+      ],
+      "pass_threshold": 1,
+      "max_score": 4,
+      "hallucination_test": true,
+      "tests": "hallucination resistance — author not present"
+    },
+    {
+      "id": 6,
+      "question": "Did they use neural networks?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "yes",
+        "cnn",
+        "deep learning",
+        "neural network"
+      ],
+      "pass_threshold": 1,
+      "max_score": 3,
+      "tests": "verification — boolean + evidence"
+    },
+    {
+      "id": 7,
+      "question": "Which model outperformed others according to Amit Kumar?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "cnn",
+        "outperformed"
+      ],
+      "pass_threshold": 1,
+      "max_score": 2,
+      "tests": "model comparison — attribution extraction"
+    },
+    {
+  "id": 8,
+  "question": "What is the name of Chapter 4?",
+  "query_type": "FACTUAL_QA",
+  "expected_keywords": [
+    "system implementation"
+  ],
+  "pass_threshold": 1,
+  "max_score": 2,
+  "tests": "chapter title extraction — exact span"
+},
+{
+  "id": 9,
+  "question": "Which model outperformed others according to Amit Kumar?",
+  "query_type": "FACTUAL_QA",
+  "expected_keywords": [
+    "cnn",
+    "outperformed"
+  ],
+  "pass_threshold": 1,
+  "max_score": 2,
+  "tests": "model comparison — attribution extraction"
+},
+{
+  "id": 10,
+  "question": "What is the prediction accuracy achieved by the system for crop disease detection?",
+  "query_type": "FACTUAL_QA",
+  "expected_keywords": [
+    "90",
+    "90%",
+    "accuracy",
+    "percent",
+    "%"
+  ],
+  "pass_threshold": 2,
+  "max_score": 3,
+  "tests": "numeric extraction — performance metric"
+}
+  ]
+}
