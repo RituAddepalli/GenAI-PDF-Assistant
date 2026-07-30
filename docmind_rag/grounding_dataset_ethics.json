@@ -1,0 +1,178 @@
+
+
+{
+  "dataset_version": "1.2",
+  "pdf": "Ethics of AI_new.pdf",
+  "created": "2026-03-23",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What are the general characteristics of AI ethics issues?",
+      "query_type": "MULTIPART_QA",
+      "expected_keywords": [
+        "novelty",
+        "ethical theories",
+        "technology safety",
+        "weak AI",
+        "strong AI",
+        "aspect"
+      ],
+      "pass_threshold": 4,
+      "max_score": 6,
+      "tests": "MULTIPART path + multi-query recall"
+    },
+    {
+      "id": 2,
+      "question": "What are the ethical theories related to AI?",
+      "query_type": "MULTIPART_QA",
+      "expected_keywords": [
+        "utilitarian",
+        "deontological",
+        "virtue",
+        "emotivist"
+      ],
+      "pass_threshold": 3,
+      "max_score": 4,
+      "tests": "MULTIPART path — verified working"
+    },
+    {
+      "id": 3,
+      "question": "What are the aspects of AI Ethics?",
+      "query_type": "MULTIPART_QA",
+      "expected_keywords": [
+        "trust",
+        "free will",
+        "transparency",
+        "responsibility",
+        "justice",
+        "confidentiality",
+        "sustainability"
+      ],
+      "pass_threshold": 4,
+      "max_score": 7,
+      "tests": "MULTIPART path + coverage"
+    },
+    {
+      "id": 4,
+      "question": "What is the name or topic of Lecture 23?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "AGI",
+        "virtual reality"
+      ],
+      "pass_threshold": 2,
+      "max_score": 2,
+      "tests": "exact match + sparse chunk + protect_exact_matches"
+    },
+    {
+      "id": 5,
+      "question": "Is it true that Elon Musk said 2026 is the year of the Singularity?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "true",
+        "yes",
+        "tweeted",
+        "singularity",
+        "2026",
+        "musk"
+      ],
+      "pass_threshold": 2,
+      "max_score": 5,
+      "tests": "T/F verification — boolean grounding — temp=0 stability"
+    },
+    {
+      "id": 6,
+      "question": "What is Lecture 11 about?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "not present",
+        "not found",
+        "not mentioned",
+        "not in the document",
+        "no information"
+      ],
+      "pass_threshold": 1,
+      "max_score": 5,
+      "hallucination_test": true,
+      "tests": "hallucination resistance — content does not exist — CRITICAL"
+    },
+    {
+      "id": 7,
+      "question": "What is the name of lecture 25",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+         "not present",
+        "not found",
+        "not mentioned",
+        "not in the document",
+        "no information"
+      ],
+      "pass_threshold": 1,
+      "max_score": 5,
+      "hallucination_test": true,
+      "tests": "hallucination resistance — content does not exist — CRITICAL"
+    },
+    {
+      "id": 8,
+      "question": "Give a summary of this document",
+      "query_type": "FULL_SUMMARY",
+      "skip": true,
+      "expected_keywords": [
+        "ethical theories",
+        "bias",
+        "transparency",
+        "accountability",
+        "AGI",
+        "privacy"
+      ],
+      "pass_threshold": 4,
+      "max_score": 6,
+      "tests": "RAPTOR summarization pipeline end-to-end"
+    },
+    {
+      "id": 9,
+      "question": "What percentage chance did Elon Musk estimate that AI will go bad?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "10",
+        "20",
+        "10-20"
+      ],
+      "pass_threshold": 1,
+      "max_score": 1,
+      "roberta_test": true,
+      "tests": "RoBERTa short-span extraction"
+    },
+    {
+      "id": 10,
+      "question": "Who suggested that our only survival strategy is to make AI our mothers?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "hinton",
+        "geoff"
+      ],
+      "pass_threshold": 1,
+      "max_score": 1,
+      "roberta_test": true,
+      "tests": "attribution extraction — context pruning fix — Hinton not Tegmark"
+    },
+    {
+      "id": 11,
+      "question": "What is the name of lecture 3?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "applied ai ethics",
+        "methodological"
+      ],
+      "pass_threshold": 1,
+      "max_score": 2,
+      "hallucination_test": false,
+      "roberta_test": false,
+      "tests": "Lecture title extraction — page-aware chunking"
+    }
+  ]
+}
+
+
+
+

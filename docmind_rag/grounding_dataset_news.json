@@ -1,0 +1,137 @@
+
+
+{
+  "dataset_version": "1.0",
+  "pdf": "news_genai.pdf",
+  "created": "2026-03-31",
+  "questions": [
+    {
+      "id": 1,
+      "question": "What is the name of the newspaper?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "indian express",
+        "the indian express"
+      ],
+      "pass_threshold": 1,
+      "max_score": 2,
+      "tests": "title extraction — OCR noisy text"
+    },
+    {
+      "id": 2,
+      "question": "What is the day of the newspaper?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "tuesday"
+      ],
+      "pass_threshold": 1,
+      "max_score": 1,
+      "tests": "day extraction — OCR robustness"
+    },
+    {
+      "id": 3,
+      "question": "What is the date of the newspaper?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "march",
+        "31",
+        "2026"
+      ],
+      "pass_threshold": 2,
+      "max_score": 3,
+      "tests": "date extraction — numeric + text"
+    },
+    {
+      "id": 4,
+      "question": "What did Donald Trump say about Iran talks?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "great progress",
+        "iran",
+        "talks"
+      ],
+      "pass_threshold": 2,
+      "max_score": 3,
+      "tests": "statement extraction — contextual"
+    },
+    {
+      "id": 5,
+      "question": "How many states will Census 2027 cover?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "36",
+        "states"
+      ],
+      "pass_threshold": 1,
+      "max_score": 2,
+      "tests": "numeric extraction — OCR tolerance"
+    },
+    {
+      "id": 6,
+      "question": "Who said that if war continues, cracks will show in fuel price ceiling?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "madan",
+        "sabnavis"
+      ],
+      "pass_threshold": 1,
+      "max_score": 2,
+      "tests": "named entity extraction — uppercase OCR"
+    },
+    {
+      "id": 7,
+      "question": "In how many months do roads and bridges come up in remote areas?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "15",
+        "months"
+      ],
+      "pass_threshold": 1,
+      "max_score": 2,
+      "tests": "numeric extraction — noisy OCR"
+    },
+    {
+      "id": 8,
+      "question": "What is the main topic of the front page news?",
+      "query_type": "MULTIPART_QA",
+      "expected_keywords": [
+        "iran",
+        "talks",
+        "trump",
+        "progress"
+      ],
+      "pass_threshold": 2,
+      "max_score": 4,
+      "tests": "headline summarization — noisy context"
+    },
+    {
+      "id": 9,
+      "question": "Is there any mention of sports news in the document?",
+      "query_type": "FACTUAL_QA",
+      "expected_keywords": [
+        "not present",
+        "no information",
+        "not mentioned"
+      ],
+      "pass_threshold": 1,
+      "max_score": 3,
+      "hallucination_test": true,
+      "tests": "hallucination resistance — irrelevant topic"
+    },
+    {
+  "id": 10,
+  "question": "Which movie is discussed in the newspaper?",
+  "query_type": "FACTUAL_QA",
+  "expected_keywords": [
+    "not present",
+    "not mentioned",
+    "no information",
+    "not in the document"
+  ],
+  "pass_threshold": 1,
+  "max_score": 3,
+  "hallucination_test": true,
+  "tests": "hallucination resistance — unrelated domain (movies)"
+}
+  ]
+}
