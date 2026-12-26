@@ -13,7 +13,11 @@ __pycache__/
 # System files
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Runtime folders
 uploads
+faiss_cache/
 
 # Ignore only root-level files
 /evaluate_pdf.py

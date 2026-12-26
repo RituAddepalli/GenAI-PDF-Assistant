@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartDoc</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef1f5;--sheet:#fff;--ink:#172136;--soft:#586278;--line:#cdd4df;--blue:#2447b3;--mark:#ffe66b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121927;--sheet:#1b2436;--ink:#e8ecf4;--soft:#a5afc3;--line:#35415a;--blue:#8ea8ff;--mark:#665500;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:2.5rem 1rem 4rem}
+h1{font:600 2rem/1.2 Literata,Georgia,serif;margin:0}
+header p{color:var(--soft);margin:.3rem 0 1.8rem}
+#drop{display:block;border:2px dashed var(--line);border-radius:6px;padding:1.4rem;text-align:center;cursor:pointer;background:var(--sheet)}
+#drop.over,#drop:focus-within{border-color:var(--blue)}
+#file{position:absolute;opacity:0;width:1px;height:1px}
+textarea{width:100%;margin-top:1rem;padding:.8rem;font:inherit;color:inherit;background:var(--sheet);border:1px solid var(--line);border-radius:6px;resize:vertical}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
+button{font:600 1rem "Source Sans 3",system-ui,sans-serif;padding:.55rem 1.1rem;border-radius:6px;border:1px solid var(--blue);background:var(--blue);color:var(--sheet);cursor:pointer}
+button.plain{background:transparent;color:var(--blue)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#status{color:var(--soft);min-height:1.6em}
+article{background:var(--sheet);border:1px solid var(--line);border-radius:3px;padding:1.4rem;margin-top:1rem;overflow-wrap:anywhere}
+article h2{font-size:1rem;margin:0 0 .8rem;color:var(--soft)}
+.answer{font-family:Literata,Georgia,serif;white-space:pre-wrap;margin:0}
+blockquote{margin:1rem 0 0;font-family:Literata,Georgia,serif;font-size:.95rem}
+mark{background:var(--mark);color:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:.05em .2em}
+small{display:block;color:var(--soft);margin-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>SmartDoc</h1>
+<p>Ask your PDF a question and see the line that supports the answer.</p>
+</header>
+
+<label id="drop"><input type="file" id="file" accept="application/pdf"><span id="name">Choose a PDF or drop it here</span></label>
+<textarea id="q" rows="3" aria-label="Your question" placeholder="What would you like to know?"></textarea>
+<div class="row">
+<button id="ask" disabled>Ask question</button>
+<button id="sum" class="plain" disabled>Summarize document</button>
+</div>
+<p id="status" role="status"></p>
+<div id="results"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let pdfPath = "", busy = false;
+
+function refresh() {
+  $("ask").disabled = busy || !pdfPath || !$("q").value.trim();
+  $("sum").disabled = busy || !pdfPath;
+  $("file").disabled = busy;
+}
+
+async function readJson(res) {
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok || data.error) throw new Error(data.error || "The server returned error " + res.status);
+  return data;
+}
+
+async function upload(file) {
+  if (!file || busy) return;
+  pdfPath = ""; busy = true; refresh();
+  $("status").textContent = "Uploading…";
+  try {
+    const form = new FormData();
+    form.append("pdf", file);
+    pdfPath = (await readJson(await fetch("/upload", {method: "POST", body: form}))).pdf_path;
+    $("name").textContent = file.name;
+    $("status").textContent = "Ready. Ask a question or summarize.";
+  } catch (e) {
+    $("name").textContent = "Choose a PDF or drop it here";
+    $("status").textContent = "Upload failed. " + e.message;
+  }
+  busy = false; refresh();
+}
+
+function add(parent, tag, text, cls) {
+  const el = document.createElement(tag);
+  if (text) el.textContent = text;
+  if (cls) el.className = cls;
+  return parent.appendChild(el);
+}
+
+async function run(question) {
+  if (busy || !pdfPath) return;
+  busy = true; refresh();
+  const start = Date.now();
+  const seconds = () => Math.round((Date.now() - start) / 1000);
+  const timer = setInterval(() => $("status").textContent = "Working… " + seconds() + " s", 1000);
+  $("status").textContent = "Working…";
+  try {
+    const data = await readJson(await fetch("/process", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({pdf_path: pdfPath, question, request_id: String(start), metrics: true})    }));
+    const m = data.metrics || {};
+    const card = document.createElement("article");
+    add(card, "h2", question);
+    add(card, "p", data.answer, "answer");
+    (m.supported_parts || []).forEach(p => add(add(card, "blockquote"), "mark", p.quote));
+    const note = {accepted: "Supported by a quote.", partial: "Only partly supported.",
+                  not_found: "No supported answer found."}[m.decision_type] || "";
+    add(card, "small", (note + " Took " + seconds() + " s.").trim());
+    $("results").prepend(card);
+    $("status").textContent = "";
+  } catch (e) {
+    $("status").textContent = "Could not get an answer. " + e.message + ". Check the Flask window.";
+  }
+  clearInterval(timer);
+  busy = false; refresh();
+}
+
+$("file").onchange = e => upload(e.target.files[0]);
+$("q").oninput = refresh;
+$("q").onkeydown = e => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!$("ask").disabled) $("ask").click(); }
+};
+$("ask").onclick = () => run($("q").value.trim());
+$("sum").onclick = () => run("Summarize this document");
+["dragover", "dragleave", "drop"].forEach(type => $("drop").addEventListener(type, e => {
+  e.preventDefault();
+  $("drop").classList.toggle("over", type === "dragover");
+  if (type === "drop") upload(e.dataTransfer.files[0]);
+}));
+</script>
+</body>
+</html>

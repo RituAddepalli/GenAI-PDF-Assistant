@@ -1,16 +1,46 @@
-# PyTorch CPU versions
-torch==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
-torchvision==0.20.1+cpu --index-url https://download.pytorch.org/whl/cpu
-torchaudio==2.5.1+cpu --index-url https://download.pytorch.org/whl/cpu
+# SmartDoc AI - Python packages
+# Every package that the code in docmind_rag/ imports, pinned to versions that
+# were installed together and tested in a fresh virtual environment (Python 3.10, Windows).
+#
+# Install:  pip install -r requirements.txt
+#
+# Also needed (not installed by pip):
+#   - Ollama, with the model pulled:  ollama pull llama3.2
+#   - Tesseract OCR, only for scanned PDF pages (path set in docmind_rag/config/settings.py)
 
-# Transformers
+# PyTorch, CPU build (imported as torch)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+
+# Web server (imported as flask, flask_cors, werkzeug)
+Flask==3.1.3
+flask-cors==6.0.5
+Werkzeug==3.1.9
+
+# Workflow and retrieval framework (imported as langgraph, langchain, langchain_community, FAISS)
+# langchain must stay below 1.0: the code imports langchain.schema and
+# langchain.text_splitter, which were removed in LangChain 1.0.
+langgraph==1.0.1
+langchain==0.3.30
+langchain-community==0.3.16
+faiss-cpu==1.8.0.post1
+
+# Models (imported as transformers, sentence_transformers, ollama)
 transformers==4.41.2
+sentence-transformers==5.7.0
+ollama==0.6.5
 
-# Other dependencies
-numpy==1.24.3
-scikit-learn==1.3.2
-scipy==1.10.1
-opencv-python==4.7.0.72
+# PDF text and OCR (imported as fitz, pytesseract, PIL)
 PyMuPDF==1.22.5
 pytesseract==0.3.13
-typing-extensions==4.15.0
+Pillow==12.3.0
+
+# Numbers and keyword search (imported as numpy, sklearn)
+numpy==1.24.3
+scikit-learn==1.3.2
+# scipy is not imported directly; it is pinned because scikit-learn needs it
+# and this version works with numpy 1.24.3
+scipy==1.10.1
+
+# Evaluation script docmind_rag/evaluation/evaluate.py (imported as requests)
+requests==2.34.2

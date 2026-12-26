@@ -147,7 +147,7 @@ if ($pdfFile && $question) {
         FILE_APPEND);
 
     if ($response === false) {
-        echo json_encode(["answer" => "❌ Flask server not running. Start app.py first."]);
+        echo json_encode(["answer" => "❌ Flask server not running. Start it with: python -m docmind_rag.app"]);
         curl_close($ch);
         exit;
     }

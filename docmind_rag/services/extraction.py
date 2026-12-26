@@ -5,13 +5,10 @@ import fitz
 import pytesseract
 from PIL import Image
 
-from docmind_rag.config.settings import MAX_WORKERS
+from docmind_rag.config.settings import MAX_WORKERS, OCR_DPI
 from docmind_rag.utils.helpers import get_pdf_hash
 _extraction_cache: dict = {}
 
-# ============================================================
-# CORE: EXTRACT SINGLE PAGE
-# ============================================================
 def extract_page(args):
     page, page_num = args
     try:
@@ -22,7 +19,7 @@ def extract_page(args):
         if page.rect.width < 10 or page.rect.height < 10:
             return page_num, ""
 
-        pix = page.get_pixmap(dpi=300)
+        pix = page.get_pixmap(dpi=OCR_DPI)
         img = Image.frombytes("RGB", [pix.width, pix.height], pix.samples)
 
         try:

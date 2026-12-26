@@ -1,4 +1,4 @@
-from typing import TypedDict, Optional
+from typing import TypedDict
 
 # ============================================================
 # LANGGRAPH STATE
@@ -19,3 +19,4 @@ class DocState(TypedDict):
     page_count:       int
     char_count:       int
     request_id:       str
+    want_metrics:     bool   # compute evaluation scores (retrieval, precision, grounding...)
